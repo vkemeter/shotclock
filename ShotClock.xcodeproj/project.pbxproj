@@ -38,7 +38,6 @@
 /* Begin PBXFileReference section */
 		AA0000000000000000000020 /* ShotClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShotClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA0000000000000000000021 /* ShotClock-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "ShotClock-Info.plist"; sourceTree = "<group>"; };
-		AA0000000000000000000022 /* SPEC.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SPEC.md; sourceTree = "<group>"; };
 		AA0000000000000000000102 /* ShotClockContainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShotClockContainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -65,7 +64,6 @@
 		AA0000000000000000000050 = {
 			isa = PBXGroup;
 			children = (
-				AA0000000000000000000022 /* SPEC.md */,
 				AA0000000000000000000021 /* ShotClock-Info.plist */,
 				AA0000000000000000000030 /* ShotClock */,
 				AA0000000000000000000051 /* Products */,

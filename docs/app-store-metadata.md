@@ -25,7 +25,7 @@ halten sie ein.
 **Keine Daten erfasst** („Data Not Collected“). Die App hat keinen Server, kein Tracking,
 keine Analyse-SDKs; die Einstellungen liegen nur lokal auf der Uhr.
 
-> Kommt später die Pulsmessung (siehe `heart-rate-plan.md`), bleibt es bei „Keine Daten
+> Kommt später die Pulsmessung (geplante Version 1.1), bleibt es bei „Keine Daten
 > erfasst“, solange Gesundheitsdaten die Uhr bzw. Apple Health nicht verlassen. Die
 > Datenschutzerklärung muss dann aber HealthKit erwähnen.
 

@@ -9,8 +9,7 @@ import WatchKit
 /// engine keeps running until `deactivate()`, so playing a tone never blocks the
 /// main thread with a synchronous session activation.
 ///
-/// Spike: whether the tones are audible with the wrist down and in silent mode has
-/// to be verified on the device (see SPEC.md, risks).
+/// Verified on the device: tones are audible with the wrist down and in silent mode.
 final class FeedbackService {
     private let device = WKInterfaceDevice.current()
     private let engine = AVAudioEngine()

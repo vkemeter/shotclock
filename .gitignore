@@ -5,3 +5,7 @@ build/
 DerivedData/
 xcuserdata/
 .codegraph/
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+openspec/

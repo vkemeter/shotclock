@@ -20,7 +20,7 @@ Die Standardwerte folgen den Regeln der World Pool-Billiard Association (WPA).
 - Always-On, VoiceOver, Dynamic Type, „Bewegung reduzieren“
 - Sprachen: Englisch (Basis), Deutsch – folgt der Sprache der Uhr
 
-Die vollständige fachliche Beschreibung steht in [SPEC.md](SPEC.md).
+Die fachliche Spezifikation ist als [OpenSpec](https://github.com/Fission-AI/OpenSpec) in einem eigenen, privaten Repository (`vkemeter/shotclock-specs`) abgelegt und wird lokal nach `openspec/` geklont (in `.gitignore`).
 
 [Support](docs/support.md) · [Datenschutz](docs/privacy.md)
 
@@ -47,9 +47,9 @@ ShotClockCore/              Swift-Paket: reine Logik ohne UI, vollständig getes
   RuleSet                   Zeitregeln (WPA-Standard)
   ShotClock                 Zustandsautomat, Verlängerung, Break-Bonus, Signale
   ShotClockCore.docc        DocC-Dokumentation
+openspec/                   eigenes Repo shotclock-specs (privat, nicht Teil dieses Repos)
 docs/
   app-store-metadata.md     Texte und Angaben für App Store Connect und TestFlight
-  heart-rate-plan.md        Plan: Pulsmessung mit Workout-Sitzung
   support.md                Support-Seite (Support-URL im App Store)
   privacy.md                Datenschutzerklärung (Datenschutz-URL im App Store)
 ```

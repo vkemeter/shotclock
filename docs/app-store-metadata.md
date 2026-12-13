@@ -19,6 +19,8 @@ halten sie ein.
 | Verschlüsselung | keine (`ITSAppUsesNonExemptEncryption = NO` ist gesetzt) |
 | Support-URL | `https://github.com/vkemeter/shotclock/blob/main/docs/support.md` ([support.md](support.md)) |
 | Datenschutz-URL | `https://github.com/vkemeter/shotclock/blob/main/docs/privacy.md` ([privacy.md](privacy.md)) |
+| Marketing-URL (en) | `https://vkemeter.github.io/shotclock/` ([index.html](index.html)) |
+| Marketing-URL (de) | `https://vkemeter.github.io/shotclock/de/` ([de/index.html](de/index.html)) |
 
 ### App-Datenschutz („Privacy Nutrition Label“)
 
@@ -179,6 +181,15 @@ Background execution: the app uses a WKExtendedRuntimeSession (physical-therapy)
 ```
 
 **Kontakt für die Prüfung:** Name, Telefonnummer, E-Mail (Pflicht, wird in App Store Connect eingetragen).
+
+---
+
+## Werbeseite
+
+Die Marketing-URLs zeigen auf die Werbeseite (GitHub Pages aus `docs/`, Englisch und
+Deutsch). Ihre Texte stammen aus den Store-Texten oben: Wer Beschreibung oder Funktionen
+ändert, passt `docs/index.html` und `docs/de/index.html` mit an. Sobald die App live ist,
+ersetzt der App-Store-Link dort den Hinweis „Bald im App Store“.
 
 ---
 

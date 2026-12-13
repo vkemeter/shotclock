@@ -1,0 +1,367 @@
+@layer tokens, base, layout, components, utilities;
+
+@layer tokens {
+    :root {
+        color-scheme: dark;
+
+        /* Palette: the watch app's colors plus dark greens for the background */
+        --color-black: #000;
+        --color-green-975: #020a05;
+        --color-green-950: #041a0d;
+        --color-green-900: #072b17;
+        --color-gray-30: #b4b4b9;
+        --color-gray-5: #f5f5f7;
+        --color-green: #30d158;
+        --color-yellow: #ffd60a;
+        --color-red: #ff453a;
+
+        /* Gradient interpolation, empty where unsupported (see @supports below) */
+        --in-oklab: ;
+
+        /* Semantic */
+        --surface-page: var(--color-green-975);
+        --ui-border: 1px solid color-mix(in oklab, var(--color-green) 18%, transparent);
+
+        /* Glass: dark tint keeps AA contrast for text on top (red is large text, >= 3:1) */
+        --glass-fill: color-mix(in oklab, var(--color-black) 40%, transparent);
+        --glass-sheen: color-mix(in oklab, white 5%, transparent);
+        --glass-blur: blur(20px) saturate(180%);
+        --glass-border: 1px solid color-mix(in oklab, white 14%, transparent);
+        --glass-shadow:
+            inset 0 1px 0 color-mix(in oklab, white 30%, transparent),
+            inset 0 -1px 0 color-mix(in oklab, white 6%, transparent),
+            0 12px 32px -12px color-mix(in oklab, var(--color-black) 70%, transparent);
+        --text-body: var(--color-gray-5);
+        --text-muted: var(--color-gray-30);
+        --color-accent: var(--color-green);
+
+        --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --page-width: 60rem;
+        --page-gutter: 1.25rem;
+        --space-s: 0.5rem;
+        --space-m: 1rem;
+        --space-l: 2.5rem;
+        --radius-card: 1rem;
+        --radius-watch: 2.25rem;
+
+        /* Waves: alpha kept low so text keeps AA contrast on the brightest spot */
+        --wave-1: color-mix(in oklab, var(--color-green) 3.5%, transparent);
+        --wave-2: color-mix(in oklab, var(--color-green) 4.5%, transparent);
+        --wave-3: color-mix(in oklab, var(--color-green) 5.5%, transparent);
+    }
+
+    @supports (background: linear-gradient(in oklab, white, black)) {
+        :root {
+            --in-oklab: in oklab;
+        }
+    }
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+    }
+
+    body {
+        margin: 0;
+        background:
+            radial-gradient(ellipse 120% 70% at 50% -10% var(--in-oklab), var(--color-green-900), transparent 70%),
+            radial-gradient(ellipse 90% 60% at 100% 100% var(--in-oklab), var(--color-green-950), transparent 70%),
+            var(--surface-page);
+        background-attachment: fixed;
+        color: var(--text-body);
+        font: 1.0625rem / 1.55 var(--font-body);
+    }
+
+    h1,
+    h2 {
+        margin-block: 0;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+
+    h1 {
+        font-size: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+        letter-spacing: -0.02em;
+    }
+
+    h2 {
+        margin-block-end: var(--space-m);
+        font-size: 1.625rem;
+    }
+
+    p {
+        max-inline-size: 70ch;
+        margin-block: 0 var(--space-m);
+        text-wrap: pretty;
+    }
+
+    img {
+        max-inline-size: 100%;
+        block-size: auto;
+    }
+
+    a {
+        color: var(--color-accent);
+        text-underline-offset: 0.15em;
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+    }
+}
+
+@layer layout {
+    :is(header, main, footer) {
+        inline-size: min(100% - 2 * var(--page-gutter), var(--page-width));
+        margin-inline: auto;
+    }
+
+    main > section {
+        padding-block: var(--space-l);
+
+        &:not(:first-of-type) {
+            border-block-start: var(--ui-border);
+        }
+    }
+
+    footer {
+        padding-block: 2rem 3rem;
+        border-block-start: var(--ui-border);
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+
+        & ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-s) 1.5rem;
+            margin-block: 0 var(--space-m);
+            padding: 0;
+            list-style: none;
+        }
+    }
+}
+
+@layer components {
+    /* Decorative waves after the "wavy animation" idea: large rounded squares that turn
+       against each other. They move only while scrolling, so nothing runs on its own. */
+    .waves {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: clip;
+        pointer-events: none;
+
+        & span {
+            position: absolute;
+            inset-block-start: 55vh;
+            inset-inline-start: 50%;
+            inline-size: 220vmax;
+            aspect-ratio: 1;
+            border-radius: 43%;
+            --turn: 260deg;
+
+            translate: -50% 0;
+            background: var(--wave-1);
+
+            &:nth-child(2) {
+                --turn: -200deg;
+
+                inset-block-start: 60vh;
+                border-radius: 40%;
+                background: var(--wave-2);
+            }
+
+            &:nth-child(3) {
+                --turn: 140deg;
+
+                inset-block-start: 66vh;
+                border-radius: 42%;
+                background: var(--wave-3);
+            }
+        }
+    }
+
+    .lang {
+        display: flex;
+        justify-content: flex-end;
+        padding-block-start: var(--space-m);
+        font-size: 0.9375rem;
+    }
+
+    .hero {
+        display: grid;
+        justify-items: center;
+        gap: var(--space-m);
+        padding-block: 3rem var(--space-l);
+        text-align: center;
+
+        & img {
+            inline-size: 8rem;
+            border-radius: 50%;
+        }
+    }
+
+    .tagline {
+        max-inline-size: 34rem;
+        margin: 0;
+        color: var(--text-muted);
+        font-size: clamp(1.125rem, 1rem + 0.75vw, 1.375rem);
+        text-wrap: balance;
+    }
+
+    :is(.badge, .shots figure, .rules li) {
+        border: var(--glass-border);
+        background:
+            linear-gradient(to bottom var(--in-oklab), var(--glass-sheen), transparent 40%),
+            var(--glass-fill);
+        box-shadow: var(--glass-shadow);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .badge {
+        padding: var(--space-s) 1.1rem;
+        border-radius: 999px;
+        color: var(--text-body);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .shots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        & figure {
+            margin: 0;
+            padding: var(--space-s) var(--space-s) var(--space-m);
+            border-radius: calc(var(--radius-watch) + var(--space-s));
+            corner-shape: squircle;
+            text-align: center;
+        }
+
+        & img {
+            display: block;
+            inline-size: 100%;
+            border-radius: var(--radius-watch);
+            corner-shape: squircle;
+        }
+
+        & figcaption {
+            margin-block-start: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+    }
+
+    .features {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+
+        & li:not(:first-child) {
+            margin-block-start: 0.4rem;
+        }
+    }
+
+    .rules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: var(--space-m);
+        margin-block: 0 var(--space-m);
+        padding: 0;
+        list-style: none;
+
+        & li {
+            --rule-color: var(--color-green);
+
+            padding: 1.1rem 1.25rem;
+            border-radius: var(--radius-card);
+            color: var(--text-muted);
+
+            &:nth-child(2) {
+                --rule-color: var(--color-yellow);
+            }
+
+            &:nth-child(3) {
+                --rule-color: var(--color-red);
+            }
+        }
+
+        & strong {
+            display: block;
+            color: var(--rule-color);
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+    }
+}
+
+/* Scroll-driven motion: decorative progressive enhancement, no fallback needed.
+   Without support or with reduced motion everything stays in its final, static state. */
+@layer components {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @media (prefers-reduced-motion: no-preference) {
+            .waves span {
+                animation: wave-turn linear both;
+                animation-timeline: scroll(root);
+            }
+
+            .hero > * {
+                animation: hero-drift linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 60vh;
+            }
+
+            /* Animate the glass elements themselves, not their ancestors: opacity on an
+               ancestor would cut the backdrop blur off from the background. */
+            main > section > :not(.shots, .rules),
+            :is(.shots figure, .rules li) {
+                animation: reveal linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 80%;
+            }
+        }
+    }
+
+    @keyframes wave-turn {
+        to {
+            rotate: var(--turn);
+            translate: -50% -35vh;
+        }
+    }
+
+    @keyframes hero-drift {
+        to {
+            opacity: 0.35;
+            translate: 0 -3rem;
+        }
+    }
+
+    @keyframes reveal {
+        from {
+            opacity: 0;
+            translate: 0 2rem;
+        }
+    }
+}
+
+@layer utilities {
+    .visually-hidden {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

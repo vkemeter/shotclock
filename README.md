@@ -49,6 +49,7 @@ ShotClockCore/              Swift-Paket: reine Logik ohne UI, vollständig getes
   ShotClockCore.docc        DocC-Dokumentation
 openspec/                   eigenes Repo shotclock-specs (privat, nicht Teil dieses Repos)
 docs/
+  index.html, de/, site/    Werbeseite (GitHub Pages, Marketing-URL im App Store)
   app-store-metadata.md     Texte und Angaben für App Store Connect und TestFlight
   support.md                Support-Seite (Support-URL im App Store)
   privacy.md                Datenschutzerklärung (Datenschutz-URL im App Store)
@@ -124,6 +125,9 @@ Texte im Code als englische Literale schreiben (`Text("Shot time")`,
 Übersetzung ergänzen. Weitere Sprachen: im Katalog über „+“ hinzufügen.
 
 ## Veröffentlichung
+
+Die Werbeseite liegt unter <https://vkemeter.github.io/shotclock/> (Deutsch: `/de/`) und
+wird von GitHub Pages direkt aus `docs/` auf `main` ausgeliefert.
 
 TestFlight und App Store: Texte, Pflichtangaben und Prüfnotizen stehen in
 [docs/app-store-metadata.md](docs/app-store-metadata.md). Ablauf: *Product › Archive*

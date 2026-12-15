@@ -171,13 +171,34 @@ Feedback bitte über TestFlight (Screenshot auf der Uhr oder in der TestFlight-A
 
 **Feedback-E-Mail:** tresen-grau-2o@icloud.com
 
-**Hinweise für die Prüfung** (App Review Information › Notes; auch für die Beta-Prüfung)
+**Hinweise für die Prüfung** (App Review Information › Notes; auch für die Beta-Prüfung).
+Beantwortet zugleich die Fragen 2–7 der Ablehnung „Guideline 2.1 – Information Needed“
+vom Dezember 2026; als Antwort im Resolution Center und in das Notes-Feld eintragen.
 ```
-Shotclock is a personal shot clock for pool players to practice under time pressure. No login is required.
+Video recording: attached (physical Apple Watch Ultra 2, latest watchOS, filmed with an iPhone). It starts with launching the app from the Home Screen and shows a full shot, the extension, the break bonus, a new rack and the settings. The audio track contains the countdown tones.
 
-How to test: tap the large clock to start a 30-second countdown. You get a haptic at 10 seconds, a tone every second from 5 seconds and a long signal at 0. The "+" button adds one extension per rack, the bolt button adds bonus time to the next start, the gear opens the settings.
+1. Purpose and audience
+Shotclock is a personal shot clock for pool (pocket billiards) players. In tournaments every shot has a time limit; time pressure is a stress factor of its own that players rarely get to practice. Shotclock turns the Apple Watch into a shot clock for solo practice: it warns the player by haptics and tones on the wrist, even with the arm lowered during the shot. Target audience: amateur and club players preparing for tournaments.
 
-Background execution: the app uses a WKExtendedRuntimeSession (physical-therapy) only while a countdown is running, so that the haptic and audio cues still arrive on time when the player lowers the wrist to take the shot. The session ends when the clock is stopped or expires.
+2. How to use it (no login, no setup, no sample files)
+- Tap the large clock to start a 30-second countdown. Haptic at 10 s, a tone every second from 5 s, a long signal and "TIME" at 0. Tap again to start the next shot.
+- "+" adds one 30-second extension per rack.
+- The bolt button adds 30 seconds of break bonus to the next start.
+- The arrow button ("New rack") restores the extension; the stop button stops the clock.
+- The gear opens the settings: shot time, bonus, extensions, warning and tone thresholds; "Reset" restores the defaults.
+Background execution: the app uses a WKExtendedRuntimeSession (physical therapy) only while a countdown runs, so the cues arrive on time when the player lowers the wrist. The session ends when the clock stops or expires.
+
+3. External services
+None. No accounts, no server, no network access, no analytics, no third-party SDKs, no AI services. Settings are stored locally on the watch.
+
+4. Regional differences
+None. The app works identically in all regions. Languages: English and German.
+
+5. Regulated industry / third-party material
+Not applicable. The default times follow the publicly available shot clock rules of the World Pool-Billiard Association (WPA). The app uses no WPA logos or material and is not affiliated with the WPA.
+
+6. In-App Purchase
+None. The app is free, without purchases, subscriptions or ads.
 ```
 
 **Kontakt für die Prüfung:** Name, Telefonnummer, E-Mail (Pflicht, wird in App Store Connect eingetragen).

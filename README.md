@@ -3,6 +3,8 @@
 Persönliche Shotclock für Pool-Billard auf der Apple Watch – zum Training unter
 Zeitdruck. Eigenständige watchOS-App ohne iPhone-App.
 
+[Im App Store laden](https://apps.apple.com/de/app/shotclock-pool-training/id6829428014)
+
 Im Turnier ist die Shotclock ein eigener Stressfaktor. Die App lässt dich jeden Stoß mit
 der Uhr am Handgelenk spielen: Vibration bei 10 Sekunden, ein Ton pro Sekunde ab 5
 Sekunden, langes Signal bei Ablauf – auch mit gesenktem Arm und ausgeschaltetem Display.
